@@ -275,8 +275,8 @@
 
   .roster-header {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
     gap: 8px;
   }
 
@@ -292,7 +292,9 @@
   }
 
   .roster-actions .btn-light {
-    padding: 4px 9px;
+    flex: 1;
+    justify-content: center;
+    padding: 5px 9px;
     font-size: 0.78rem;
   }
 
@@ -1077,6 +1079,350 @@
       border-bottom: 1px solid var(--border);
     }
   }
+
+  /* Help Button & Status Link */
+  .btn-help {
+    background: rgba(201, 138, 18, 0.22);
+    border-color: rgba(231, 198, 117, 0.55);
+    color: #fff8e6;
+  }
+
+  .btn-help:hover {
+    background: rgba(201, 138, 18, 0.38);
+    border-color: rgba(231, 198, 117, 0.85);
+  }
+
+  .help-icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.74rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .hint-link {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: 8px;
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hint-link:hover {
+    color: #135931;
+  }
+
+  .info-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #d7e4dd;
+    font-size: 0.68rem;
+    font-weight: 800;
+    cursor: help;
+    flex-shrink: 0;
+  }
+
+  .info-dot.light {
+    background: #eef2ef;
+    border-color: var(--border-strong);
+    color: var(--text-muted);
+  }
+
+  /* Custom Smart Floating Tooltip */
+  .floating-tooltip {
+    position: fixed;
+    z-index: 2000;
+    max-width: 270px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: #102018;
+    color: #f3f7f4;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 22px rgba(10, 22, 16, 0.28);
+    font-size: 0.77rem;
+    font-weight: 500;
+    line-height: 1.38;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+
+  .floating-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .floating-tooltip::after {
+    content: "";
+    position: absolute;
+    left: var(--arrow-left, 50%);
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+  }
+
+  .floating-tooltip[data-placement="top"]::after {
+    top: 100%;
+    border-top-color: #102018;
+  }
+
+  .floating-tooltip[data-placement="bottom"]::after {
+    bottom: 100%;
+    border-bottom-color: #102018;
+  }
+
+  /* Help Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    background: rgba(12, 24, 18, 0.62);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .help-modal {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 720px;
+    max-height: 88vh;
+    border-radius: 12px;
+    box-shadow: 0 18px 48px rgba(10, 22, 16, 0.34);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .help-modal-header {
+    background: linear-gradient(135deg, var(--header-bg) 0%, #1c3628 100%);
+    color: #ffffff;
+    padding: 14px 18px;
+    border-bottom: 3px solid var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .help-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .help-modal-title h2 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+
+  .help-modal-title p {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: #b7cbc0;
+  }
+
+  .modal-close-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-close-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .help-modal-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .help-section {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 15px;
+  }
+
+  .help-section h3 {
+    margin: 0 0 9px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--header-bg);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .help-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .help-step {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 11px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 0.83rem;
+  }
+
+  .help-step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .help-step strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .help-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.84rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 9px;
+  }
+
+  .legend-item {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .legend-sample {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    width: fit-content;
+  }
+
+  .sample-win {
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    color: #0e4a27;
+  }
+
+  .sample-drop {
+    background: #ffffff;
+    border: 1px solid var(--red-border);
+    color: var(--red);
+  }
+
+  .sample-bye {
+    background: #f9faf9;
+    border: 1.5px dashed #b9c5bd;
+    color: #65746b;
+  }
+
+  .sample-reset {
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    color: #855a08;
+  }
+
+  .help-modal-footer {
+    padding: 11px 18px;
+    background: var(--surface-muted);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  @media print {
+    .floating-tooltip,
+    .modal-backdrop,
+    .hint-link {
+      display: none !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1093,15 +1439,19 @@
         <circle cx="24" cy="24" r="2.4" fill="#c22e2e"/>
       </svg>
       <div class="title-wrap">
-        <input id="tournamentTitle" class="tournament-title-input" type="text" value="Dart Tournament" aria-label="Tournament title" />
+        <input id="tournamentTitle" class="tournament-title-input" type="text" value="Dart Tournament" aria-label="Tournament title" data-tooltip="Click to rename your tournament (also appears on printed sheets)" />
         <div id="subtitleMeta" class="subtitle-meta"></div>
       </div>
     </div>
     <div class="header-actions">
-      <button id="toggleRosterBtn" class="btn" type="button">Edit Teams</button>
-      <button id="shuffleBtn" class="btn" type="button" title="Randomly shuffle team seeding">Shuffle Draw</button>
-      <button id="resetResultsBtn" class="btn btn-danger-outline" type="button">Reset Results</button>
-      <button id="printBtn" class="btn btn-primary" type="button">Print Chart</button>
+      <button id="toggleRosterBtn" class="btn" type="button" data-tooltip="Show or hide the team names &amp; seeding panel">Edit Teams</button>
+      <button id="shuffleBtn" class="btn" type="button" data-tooltip="Randomly shuffle team seeds for a blind tournament draw">Shuffle Draw</button>
+      <button id="resetResultsBtn" class="btn btn-danger-outline" type="button" data-tooltip="Clear match winners and scores for this bracket while keeping team names">Reset Results</button>
+      <button id="printBtn" class="btn btn-primary" type="button" data-tooltip="Print a landscape tournament chart (or save as PDF)">Print Chart</button>
+      <button id="helpBtn" class="btn btn-help" type="button" data-tooltip="Open quick-start guide, rules &amp; visual legend (shortcut: ?)" aria-haspopup="dialog" aria-controls="helpModalBackdrop">
+        <span class="help-icon-circle" aria-hidden="true">?</span>
+        <span>Help</span>
+      </button>
     </div>
   </div>
 
@@ -1114,21 +1464,21 @@
     <div class="control-group">
       <span class="control-label">Format</span>
       <div id="formatPills" class="segmented" role="group" aria-label="Elimination format">
-        <button type="button" data-format="single">Single Elimination</button>
-        <button type="button" data-format="double">Double Elimination</button>
+        <button type="button" data-format="single" data-tooltip="Lose once and you're out — fastest format with an optional 3rd-place match">Single Elimination</button>
+        <button type="button" data-format="double" data-tooltip="Must lose twice to be eliminated — Winners bracket, Losers bracket &amp; Grand Final reset">Double Elimination</button>
       </div>
     </div>
 
     <div class="control-group">
-      <label class="toggle-chip" id="thirdPlaceWrap">
+      <label class="toggle-chip" id="thirdPlaceWrap" data-tooltip="Add a playoff match between the two Semifinal losers to decide 3rd place">
         <input type="checkbox" id="thirdPlaceToggle" />
         <span>3rd-Place Match</span>
       </label>
-      <label class="toggle-chip">
+      <label class="toggle-chip" data-tooltip="Show or hide optional leg/point score boxes on each match card">
         <input type="checkbox" id="scoresToggle" />
         <span>Track Scores</span>
       </label>
-      <label class="toggle-chip">
+      <label class="toggle-chip" data-tooltip="Replace team names with blank write-in lines for printing a pen-and-marker wall chart">
         <input type="checkbox" id="blankModeToggle" />
         <span>Blank Printable Sheet</span>
       </label>
@@ -1141,8 +1491,8 @@
     <div class="roster-header">
       <h2>Teams &amp; Seeding</h2>
       <div class="roster-actions">
-        <button id="pasteToggleBtn" class="btn btn-light" type="button">Paste List</button>
-        <button id="clearNamesBtn" class="btn btn-light" type="button">Default Names</button>
+        <button id="pasteToggleBtn" class="btn btn-light" type="button" data-tooltip="Paste 6–12 team names at once (one per line)">Paste List</button>
+        <button id="clearNamesBtn" class="btn btn-light" type="button" data-tooltip="Reset all team names back to Team 1 – Team 12">Default Names</button>
       </div>
     </div>
 
@@ -1172,7 +1522,10 @@
 
     <div id="statusStrip" class="status-strip">
       <div id="statusMetrics" class="status-metrics"></div>
-      <div class="hint-text">Click a team in any match to advance them. Click again to undo.</div>
+      <div class="hint-text">
+        <span id="hintMessage">Click a team in any match to advance them. Click again to undo.</span>
+        <button id="openHelpLink" class="hint-link" type="button">How it works</button>
+      </div>
     </div>
 
     <div id="championBanner" class="champion-banner" aria-live="polite">
@@ -1194,6 +1547,121 @@
     </section>
   </main>
 </div>
+
+<!-- Help Modal -->
+<div id="helpModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalHeading">
+  <div class="help-modal">
+    <div class="help-modal-header">
+      <div class="help-modal-title">
+        <svg class="dart-logo" viewBox="0 0 48 48" aria-hidden="true" style="width:32px;height:32px;">
+          <circle cx="24" cy="24" r="22" fill="#0b1510" stroke="#e4ece7" stroke-width="2"/>
+          <circle cx="24" cy="24" r="17" fill="none" stroke="#c22e2e" stroke-width="3.5" stroke-dasharray="6.7 6.7"/>
+          <circle cx="24" cy="24" r="17" fill="none" stroke="#1b7a43" stroke-width="3.5" stroke-dasharray="6.7 6.7" stroke-dashoffset="6.7"/>
+          <circle cx="24" cy="24" r="10" fill="none" stroke="#f2ead3" stroke-width="2.2"/>
+          <circle cx="24" cy="24" r="5" fill="#1b7a43"/>
+          <circle cx="24" cy="24" r="2.4" fill="#c22e2e"/>
+        </svg>
+        <div>
+          <h2 id="helpModalHeading">Dart Tournament Quick Guide</h2>
+          <p>How to set up, run, and print 6–12 team elimination brackets</p>
+        </div>
+      </div>
+      <button id="closeHelpBtn" class="modal-close-btn" type="button" aria-label="Close help">&times;</button>
+    </div>
+
+    <div class="help-modal-body">
+      <div class="help-section">
+        <h3>Quick Start</h3>
+        <ol class="help-steps">
+          <li class="help-step">
+            <span class="help-step-num">1</span>
+            <div>
+              <strong>Choose Teams &amp; Format</strong>
+              Pick <b>6–12</b> teams and select <b>Single</b> or <b>Double Elimination</b> in the top bar. Click the tournament title to rename it.
+            </div>
+          </li>
+          <li class="help-step">
+            <span class="help-step-num">2</span>
+            <div>
+              <strong>Enter or Shuffle Teams</strong>
+              Type names in the left panel, use <b>Paste List</b> for a quick bulk entry, or click <b>Shuffle Draw</b> to randomize seed order.
+            </div>
+          </li>
+          <li class="help-step">
+            <span class="help-step-num">3</span>
+            <div>
+              <strong>Click Winners to Advance</strong>
+              Once both teams in a match are set, click the winning team's row to advance them. Click the winner again to undo.
+            </div>
+          </li>
+          <li class="help-step">
+            <span class="help-step-num">4</span>
+            <div>
+              <strong>Scores &amp; Printing</strong>
+              Optionally enter leg scores in the boxes. Click <b>Print Chart</b> anytime, or turn on <b>Blank Printable Sheet</b> for a pen-and-marker wall chart.
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="help-section">
+        <h3>Single vs. Double Elimination</h3>
+        <ul class="help-list">
+          <li><strong>Single Elimination:</strong> One loss eliminates a team. Enable <b>3rd-Place Match</b> if you want the two Semifinal losers to play for 3rd place.</li>
+          <li><strong>Double Elimination:</strong> A team must lose <b>twice</b> to be eliminated. First loss drops them from the <b>Winners Bracket (W#)</b> into the <b>Losers Bracket (L#)</b> using crossover matchups to avoid immediate rematches.</li>
+          <li><strong>Grand Final Bracket Reset (GF2):</strong> The Winners champion enters <b>GF1</b> undefeated (0 losses), while the Losers champion has 1 loss. If the Winners champion wins GF1, the tournament ends immediately. If the Losers champion wins GF1, both teams now have 1 loss — unlocking <b>GF2</b> as a winner-take-all championship match.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h3>Seeding &amp; Round 1 Byes</h3>
+        <ul class="help-list">
+          <li>Standard tournament seeding pairs top seeds on opposite halves of the bracket (e.g., #1 vs #8, #4 vs #5, #2 vs #7, #3 vs #6).</li>
+          <li>Whenever the team count is not 8 (i.e., 6–7 or 9–12 teams), the top seeds automatically receive <b>R1 BYE</b>s and advance directly into Round 2.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h3>Reading the Bracket</h3>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="legend-sample sample-win">#1 Team Name ✓</span>
+            <span>Match winner (advanced to the next round). Click again to undo.</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-sample sample-drop">Loser → L2</span>
+            <span>Shows where a Winners match loser drops. Hover any match to highlight its linked match!</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-sample sample-bye">BYE — Auto Advance</span>
+            <span>Automatic bye slot — team moves forward without playing a match.</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-sample sample-reset">GF2 • If Necessary</span>
+            <span>Bracket reset match — only played if the Losers champ wins GF1.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-section">
+        <h3>Tips &amp; Auto-Save</h3>
+        <ul class="help-list">
+          <li><strong>Mistake-safe editing:</strong> Changing an earlier match winner automatically clears any affected downstream matches so the bracket never gets out of sync.</li>
+          <li><strong>Auto-saved in this browser:</strong> Your team names, scores, and winners save automatically to your browser's local storage (separately per format and team count) — refreshing won't lose your tournament.</li>
+          <li><strong>Score boxes are optional:</strong> Typing leg scores (e.g., <code>2</code>–<code>1</code>) records the score without advancing a team until you click the winner's row.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="help-modal-footer">
+      <span>Tip: Press <span class="kbd">?</span> anytime to open Help, or <span class="kbd">Esc</span> to close.</span>
+      <button id="helpGotItBtn" class="btn btn-primary" type="button">Got It</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Tooltip -->
+<div id="floatingTooltip" class="floating-tooltip" role="tooltip" aria-hidden="true"></div>
 
 <script>
 (() => {
@@ -1865,12 +2333,125 @@
   const elClearNamesBtn = document.getElementById('clearNamesBtn');
   const elBracketRoot = document.getElementById('bracketRoot');
   const elStatusMetrics = document.getElementById('statusMetrics');
+  const elHintMessage = document.getElementById('hintMessage');
   const elChampionBanner = document.getElementById('championBanner');
   const elChampionName = document.getElementById('championName');
   const elPodiumPills = document.getElementById('podiumPills');
   const elStandingsGrid = document.getElementById('standingsGrid');
   const elPrintTitle = document.getElementById('printTitle');
   const elPrintMeta = document.getElementById('printMeta');
+  const elHelpBtn = document.getElementById('helpBtn');
+  const elOpenHelpLink = document.getElementById('openHelpLink');
+  const elHelpModalBackdrop = document.getElementById('helpModalBackdrop');
+  const elCloseHelpBtn = document.getElementById('closeHelpBtn');
+  const elHelpGotItBtn = document.getElementById('helpGotItBtn');
+  const elTooltip = document.getElementById('floatingTooltip');
+
+  // Help Modal Controls
+  function openHelpModal() {
+    hideTooltip();
+    elHelpModalBackdrop.classList.add('open');
+    elCloseHelpBtn.focus();
+  }
+
+  function closeHelpModal() {
+    elHelpModalBackdrop.classList.remove('open');
+  }
+
+  elHelpBtn.addEventListener('click', openHelpModal);
+  elOpenHelpLink.addEventListener('click', openHelpModal);
+  elCloseHelpBtn.addEventListener('click', closeHelpModal);
+  elHelpGotItBtn.addEventListener('click', closeHelpModal);
+  elHelpModalBackdrop.addEventListener('click', (e) => {
+    if (e.target === elHelpModalBackdrop) closeHelpModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && elHelpModalBackdrop.classList.contains('open')) {
+      closeHelpModal();
+      return;
+    }
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (e.key === '?' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      e.preventDefault();
+      if (elHelpModalBackdrop.classList.contains('open')) closeHelpModal();
+      else openHelpModal();
+    }
+  });
+
+  // Smart Floating Tooltip Engine
+  let tooltipTimer = null;
+  let tooltipTarget = null;
+
+  function showTooltip(target) {
+    const text = target && target.getAttribute('data-tooltip');
+    if (!text) return;
+    tooltipTarget = target;
+    elTooltip.textContent = text;
+    elTooltip.setAttribute('aria-hidden', 'false');
+    elTooltip.style.left = '-9999px';
+    elTooltip.style.top = '-9999px';
+    elTooltip.classList.add('visible');
+
+    const tRect = target.getBoundingClientRect();
+    const tipRect = elTooltip.getBoundingClientRect();
+    const margin = 10;
+    const gap = 9;
+
+    let placement = 'top';
+    let top = tRect.top - tipRect.height - gap;
+    if (top < margin) {
+      placement = 'bottom';
+      top = tRect.bottom + gap;
+    }
+
+    const targetCenterX = tRect.left + tRect.width / 2;
+    let left = targetCenterX - tipRect.width / 2;
+    left = Math.max(margin, Math.min(window.innerWidth - tipRect.width - margin, left));
+
+    const arrowLeft = Math.max(14, Math.min(tipRect.width - 14, targetCenterX - left));
+    elTooltip.dataset.placement = placement;
+    elTooltip.style.setProperty('--arrow-left', `${arrowLeft}px`);
+    elTooltip.style.left = `${left}px`;
+    elTooltip.style.top = `${top}px`;
+  }
+
+  function hideTooltip() {
+    if (tooltipTimer) {
+      clearTimeout(tooltipTimer);
+      tooltipTimer = null;
+    }
+    tooltipTarget = null;
+    elTooltip.classList.remove('visible');
+    elTooltip.setAttribute('aria-hidden', 'true');
+  }
+
+  document.addEventListener('mouseover', (e) => {
+    const target = e.target.closest('[data-tooltip]');
+    if (!target) {
+      if (tooltipTarget) hideTooltip();
+      return;
+    }
+    if (target === tooltipTarget) return;
+    hideTooltip();
+    tooltipTimer = setTimeout(() => showTooltip(target), 170);
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    if (!tooltipTarget) return;
+    const related = e.relatedTarget;
+    if (related && tooltipTarget.contains(related)) return;
+    hideTooltip();
+  });
+
+  document.addEventListener('focusin', (e) => {
+    const target = e.target.closest('[data-tooltip]');
+    if (target) showTooltip(target);
+  });
+
+  document.addEventListener('focusout', () => hideTooltip());
+  document.addEventListener('mousedown', () => hideTooltip());
+  window.addEventListener('scroll', hideTooltip, true);
 
   // Build static team count buttons (6..12)
   for (let n = 6; n <= 12; n++) {
@@ -1878,6 +2459,13 @@
     btn.type = 'button';
     btn.textContent = String(n);
     btn.dataset.count = String(n);
+    const byes = (n <= 8 ? 8 : 16) - n;
+    btn.setAttribute(
+      'data-tooltip',
+      byes === 0
+        ? `${n} teams — full Quarterfinals with no Round 1 byes`
+        : `${n} teams — top ${byes} ${byes === 1 ? 'seed gets a' : 'seeds get'} Round 1 BYE`
+    );
     btn.addEventListener('click', () => {
       state.teamCount = n;
       saveState();
@@ -2043,7 +2631,7 @@
         const tag = document.createElement('span');
         tag.className = 'bye-tag';
         tag.textContent = 'R1 BYE';
-        tag.title = 'Automatically advances past Round 1';
+        tag.setAttribute('data-tooltip', `Seed #${seed} automatically skips Round 1 and advances to Round 2`);
         row.appendChild(tag);
       }
 
@@ -2078,12 +2666,16 @@
     const leftMeta = document.createElement('span');
     if (m.structural === 'passthrough') {
       leftMeta.textContent = 'BYE — Auto Advance';
+      leftMeta.setAttribute('data-tooltip', 'Automatic bye — this team advances without playing a match');
     } else if (m.id === 'GF1') {
       leftMeta.textContent = 'GF1 • Grand Final';
+      leftMeta.setAttribute('data-tooltip', 'Undefeated Winners champ vs. 1-loss Losers champ');
     } else if (m.id === 'GF2') {
       leftMeta.textContent = 'GF2 • Bracket Reset';
+      leftMeta.setAttribute('data-tooltip', 'Only played if the Losers champ wins GF1 (giving both teams 1 loss)');
     } else if (m.id === 'THIRD') {
       leftMeta.textContent = '3RD • Third Place';
+      leftMeta.setAttribute('data-tooltip', 'Playoff between the two Semifinal losers for 3rd place');
     } else {
       leftMeta.textContent = m.code;
     }
@@ -2097,7 +2689,7 @@
         const pill = document.createElement('span');
         pill.className = 'drop-pill';
         pill.textContent = `Loser → ${targetLb.code}`;
-        pill.title = `Loser drops to Losers Bracket match ${targetLb.code}`;
+        pill.setAttribute('data-tooltip', `Losing team drops down to Losers Bracket match ${targetLb.code}`);
         // Hover cross-highlighting
         card.addEventListener('mouseenter', () => highlightMatch(targetLbId, true));
         card.addEventListener('mouseleave', () => highlightMatch(targetLbId, false));
@@ -2240,10 +2832,18 @@
     const bothReady = r.slotA.kind === 'team' && r.slotB.kind === 'team';
     if (isPlayable && bothReady) {
       row.classList.add('clickable');
+      row.setAttribute(
+        'data-tooltip',
+        r.winnerSide === side
+          ? `${slot.team.name} is the winner — click again to undo`
+          : `Click to advance ${slot.team.name} as winner of ${m.code}`
+      );
       row.addEventListener('click', (e) => {
         if (e.target.classList.contains('score-input')) return;
         selectWinner(m.id, side, slot.team.id);
       });
+    } else if (isPlayable && !bothReady) {
+      row.setAttribute('data-tooltip', 'Waiting for opponent before this match can be scored');
     }
 
     if (r.winnerSide === side) {
@@ -2265,6 +2865,7 @@
       input.value = side === 'A' ? r.scoreA : r.scoreB;
       input.placeholder = '-';
       input.setAttribute('aria-label', `${slot.team.name} score in ${m.code}`);
+      input.setAttribute('data-tooltip', 'Optional leg/point score — click the team row to mark the match winner');
       input.addEventListener('click', e => e.stopPropagation());
       input.addEventListener('input', () => {
         updateScore(m.id, side, input.value);
@@ -2289,8 +2890,8 @@
     const wbTitle = document.createElement('div');
     wbTitle.className = 'section-title';
     wbTitle.innerHTML = state.format === 'double'
-      ? `Winners Bracket <span class="section-badge badge-winners">Undefeated Path • 0 Losses</span>`
-      : `Single Elimination Bracket <span class="section-badge badge-winners">${state.teamCount} Teams</span>`;
+      ? `Winners Bracket <span class="section-badge badge-winners" data-tooltip="Undefeated teams play here. A loss drops a team into the Losers Bracket.">Undefeated Path • 0 Losses</span>`
+      : `Single Elimination Bracket <span class="section-badge badge-winners" data-tooltip="Lose once and you're eliminated. Winner of the final match is Champion.">${state.teamCount} Teams</span>`;
     wbHeading.appendChild(wbTitle);
     wbSection.appendChild(wbHeading);
 
@@ -2366,7 +2967,7 @@
       lbHeading.className = 'section-heading losers';
       const lbTitle = document.createElement('div');
       lbTitle.className = 'section-title';
-      lbTitle.innerHTML = `Losers Bracket <span class="section-badge badge-losers">Elimination Path • 1 Loss (Lose Again = Out)</span>`;
+      lbTitle.innerHTML = `Losers Bracket <span class="section-badge badge-losers" data-tooltip="Teams with 1 loss fight back through here. A second loss eliminates them from the tournament.">Elimination Path • 1 Loss (Lose Again = Out)</span>`;
       lbHeading.appendChild(lbTitle);
       lbSection.appendChild(lbHeading);
 
@@ -2430,7 +3031,7 @@
       gfHeading.className = 'section-heading finals';
       const gfTitle = document.createElement('div');
       gfTitle.className = 'section-title';
-      gfTitle.innerHTML = `Grand Finals <span class="section-badge badge-finals">Winners Champ vs. Losers Champ (Reset if Losers Champ Wins GF1)</span>`;
+      gfTitle.innerHTML = `Grand Finals <span class="section-badge badge-finals" data-tooltip="Winners champ needs 1 win to take the title; Losers champ must win both GF1 and GF2.">Winners Champ vs. Losers Champ (Reset if Losers Champ Wins GF1)</span>`;
       gfHeading.appendChild(gfTitle);
       gfSection.appendChild(gfHeading);
 
@@ -2559,7 +3160,9 @@
         <span class="metric"><span class="dot dot-gold"></span><strong>Blank Printable Mode</strong> — ready to print for pen/marker tracking</span>
         <span class="metric"><strong>${matchRange}</strong></span>
       `;
+      elHintMessage.textContent = 'Click Print Chart to print, or uncheck Blank Printable Sheet to track live.';
     } else {
+      elHintMessage.textContent = 'Click a team in any match to advance them. Click again to undo.';
       const gf2Res = resolved.get('GF2');
       const denom = (gf2Res && (gf2Res.status === 'ready' || gf2Res.status === 'decided'))
         ? totalPlayable + 1
@@ -2647,16 +3250,19 @@
     const resolved = evaluateBracket(graph, getResultsMap());
     renderBracket(graph, resolved);
     renderStatusAndStandings(graph, resolved);
+    drawAllConnectors();
     requestAnimationFrame(drawAllConnectors);
   }
 
   function renderAll() {
+    hideTooltip();
     renderControls();
     const graph = buildBracketGraph(state.teamCount, state.format, state.thirdPlace);
     renderRoster(graph);
     const resolved = evaluateBracket(graph, getResultsMap());
     renderBracket(graph, resolved);
     renderStatusAndStandings(graph, resolved);
+    drawAllConnectors();
     requestAnimationFrame(drawAllConnectors);
   }
 
